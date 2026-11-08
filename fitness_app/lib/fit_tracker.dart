@@ -1,7 +1,7 @@
 import 'package:fitness_app/languages_menu.dart';
+import 'package:fitness_app/trainings_checkboxs.dart';
 import 'package:fitness_app/trainings_radio_button.dart';
 import 'package:fitness_app/trainings_slider.dart';
-import 'package:fitness_app/data_protection.dart';
 import 'package:flutter/material.dart';
 
 class FitTracker extends StatefulWidget {
@@ -96,17 +96,12 @@ class _FitTrackerState extends State<FitTracker> {
                         ),
                       ),
                       Divider(thickness: 1),
-                      for (MapEntry<String, bool> entry
-                          in trainingCategories.entries)
-                        CheckboxListTile(
-                          title: Text(entry.key),
-                          value: entry.value,
-                          onChanged: (bool? value) {
-                            setState(() {
-                              trainingCategories[entry.key] = value ?? false;
-                            });
-                          },
-                        ),
+                      TrainingsCheckboxs(
+                        checkboxs: trainingCategories,
+                        onChanged: (key, value) => setState(() {
+                          trainingCategories[key] = value ?? false;
+                        }),
+                      ),
                     ],
                   ),
                 ),
@@ -182,13 +177,23 @@ class _FitTrackerState extends State<FitTracker> {
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: DataProtection(
-                    dataProtectionSettings: dataProtectionSettings,
-                    onChanged: (key, value) {
-                      setState(() {
-                        dataProtectionSettings[key] = value ?? false;
-                      });
-                    },
+                  child: Column(
+                    children: [
+                      Text(
+                        'Datenschutz-Einstellungen',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      Divider(thickness: 1),
+                      TrainingsCheckboxs(
+                        checkboxs: dataProtectionSettings,
+                        onChanged: (key, value) => setState(() {
+                          dataProtectionSettings[key] = value ?? false;
+                        }),
+                      ),
+                    ],
                   ),
                 ),
               ),

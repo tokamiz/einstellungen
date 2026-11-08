@@ -19,16 +19,20 @@ class _FitTrackerState extends State<FitTracker> {
     'Yoga': false,
     'Laufen': false,
   };
+
   final Map<String, String> difficultyLevels = {
     'Anfänger': 'beginner',
     'Fortgeschritten': 'advanced',
     'Experte': 'expert',
   };
   String selectedLevel = 'beginner';
+
   double traningDailyGoal = 30.0;
   double maxGoalsPerDay = 1;
+
   final List<String> languages = ['Deutsch', 'English', 'Español'];
   String selectedLanguage = 'Deutsch';
+
   final Map<String, bool> dataProtectionSettings = {
     'Daten teilen': false,
     'Analytics erlauben': false,
@@ -47,6 +51,23 @@ class _FitTrackerState extends State<FitTracker> {
   String selectedDesign = 'automatically';
   double currentFontSize = 18;
   int maxStep = 1;
+
+  final Map<String, bool> notificationTimes = {
+    '6:00': false,
+    '7:00': false,
+    '8:00': false,
+    '9:00': false,
+    '10:00': false,
+  };
+
+  final Map<String, String> notificationTypes = {
+    'Erinnerungen': 'reminders',
+    'Erfolge': 'achievements',
+    'Wochenziele': 'weeklyTargets',
+    'Updates': 'updates',
+  };
+
+  String selectedNotificationsType = 'achievements';
 
   @override
   Widget build(BuildContext context) {
@@ -255,6 +276,40 @@ class _FitTrackerState extends State<FitTracker> {
                         }),
                       ),
                       Text('Schriftgröße: ${currentFontSize.round()} px'),
+                    ],
+                  ),
+                ),
+              ),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    children: [
+                      Text(
+                        'Benachrichtigungsdetails',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      Divider(thickness: 1),
+                      Text('Benachrichtigungszeit'),
+                      TrainingsCheckbox(
+                        checkboxs: notificationTimes,
+                        onChanged: (key, value) => setState(() {
+                          notificationTimes[key] = value ?? false;
+                        }),
+                      ),
+                      Divider(thickness: 1),
+                      Text('Benachrichtigungstypen'),
+                      TrainingsRadioButton(
+                        buttons: notificationTypes,
+                        selected: selectedNotificationsType,
+                        direction: Axis.vertical,
+                        onChanged: (value) => setState(() {
+                          selectedNotificationsType = value!;
+                        }),
+                      ),
                     ],
                   ),
                 ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class TrainingsCheckboxs extends StatelessWidget {
-  const TrainingsCheckboxs({
+class TrainingsCheckbox extends StatelessWidget {
+  const TrainingsCheckbox({
     super.key,
     required this.checkboxs,
     required this.onChanged,

@@ -1,5 +1,5 @@
-import 'package:fitness_app/languages_menu.dart';
-import 'package:fitness_app/trainings_checkboxs.dart';
+import 'package:fitness_app/trainings_checkbox.dart';
+import 'package:fitness_app/trainings_dropdown_menu.dart';
 import 'package:fitness_app/trainings_radio_button.dart';
 import 'package:fitness_app/trainings_slider.dart';
 import 'package:flutter/material.dart';
@@ -96,7 +96,7 @@ class _FitTrackerState extends State<FitTracker> {
                         ),
                       ),
                       Divider(thickness: 1),
-                      TrainingsCheckboxs(
+                      TrainingsCheckbox(
                         checkboxs: trainingCategories,
                         onChanged: (key, value) => setState(() {
                           trainingCategories[key] = value ?? false;
@@ -163,14 +163,25 @@ class _FitTrackerState extends State<FitTracker> {
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: LanguagesMenu(
-                    languages: languages,
-                    selectedLanguage: selectedLanguage,
-                    onChanged: (String? newValue) {
-                      setState(() {
-                        selectedLanguage = newValue!;
-                      });
-                    },
+                  child: Column(
+                    children: [
+                      Text(
+                        'Sprache',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      Divider(thickness: 1),
+                      SizedBox(height: 16),
+                      TrainingsDropdownMenu(
+                        menuItems: languages,
+                        selectedItem: selectedLanguage,
+                        onChanged: (String? newValue) => setState(() {
+                          selectedLanguage = newValue!;
+                        }),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -187,7 +198,7 @@ class _FitTrackerState extends State<FitTracker> {
                         ),
                       ),
                       Divider(thickness: 1),
-                      TrainingsCheckboxs(
+                      TrainingsCheckbox(
                         checkboxs: dataProtectionSettings,
                         onChanged: (key, value) => setState(() {
                           dataProtectionSettings[key] = value ?? false;

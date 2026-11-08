@@ -1,6 +1,7 @@
-import 'package:fitness_app/display_settings.dart';
-import 'package:fitness_app/font_size_slider.dart';
-import 'package:fitness_app/units_system.dart';
+import 'package:fitness_app/languages_menu.dart';
+import 'package:fitness_app/trainings_radio_button.dart';
+import 'package:fitness_app/trainings_slider.dart';
+import 'package:fitness_app/data_protection.dart';
 import 'package:flutter/material.dart';
 
 class FitTracker extends StatefulWidget {
@@ -25,7 +26,7 @@ class _FitTrackerState extends State<FitTracker> {
   };
   String selectedLevel = 'beginner';
   double traningDailyGoal = 30.0;
-  int maxGoalsPerDay = 1;
+  double maxGoalsPerDay = 1;
   final List<String> languages = ['Deutsch', 'English', 'Español'];
   String selectedLanguage = 'Deutsch';
   final Map<String, bool> dataProtectionSettings = {
@@ -113,31 +114,25 @@ class _FitTrackerState extends State<FitTracker> {
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: RadioGroup<String>(
-                    groupValue: selectedLevel,
-                    onChanged: (String? value) {
-                      setState(() {
-                        selectedLevel = value!;
-                      });
-                    },
-                    child: Column(
-                      children: [
-                        Text(
-                          'Schwierigkeitsgrad',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w500,
-                          ),
+                  child: Column(
+                    children: [
+                      Text(
+                        'Schwierigkeitsgrad',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
                         ),
-                        Divider(thickness: 1),
-                        for (MapEntry<String, String> entry
-                            in difficultyLevels.entries)
-                          RadioListTile(
-                            title: Text(entry.key),
-                            value: entry.value,
-                          ),
-                      ],
-                    ),
+                      ),
+                      Divider(thickness: 1),
+                      TrainingsRadioButton(
+                        buttons: difficultyLevels,
+                        selected: selectedLevel,
+                        direction: Axis.vertical,
+                        onChanged: (value) => setState(() {
+                          selectedLevel = value!;
+                        }),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -154,18 +149,18 @@ class _FitTrackerState extends State<FitTracker> {
                         ),
                       ),
                       Divider(thickness: 1),
-                      Slider(
-                        value: maxGoalsPerDay.toDouble(),
-                        min: 1.0,
-                        max: 30.0,
-                        divisions: 30,
-                        onChanged: (double value) {
+                      TrainingsSlider(
+                        currentValue: maxGoalsPerDay,
+                        divisionsSize: 29,
+                        minValue: 1,
+                        maxValue: 30,
+                        onChanged: (value) {
                           setState(() {
-                            maxGoalsPerDay = value.round();
+                            maxGoalsPerDay = value;
                           });
                         },
                       ),
-                      Text('Trainigsziel: $maxGoalsPerDay pro Tag'),
+                      Text('Trainingsziel: ${maxGoalsPerDay.round()} pro Tag'),
                     ],
                   ),
                 ),
@@ -173,72 +168,27 @@ class _FitTrackerState extends State<FitTracker> {
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    children: [
-                      Text(
-                        'Sprache',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      Divider(thickness: 1),
-                      SizedBox(height: 16),
-                      DropdownButton<String>(
-                        value: selectedLanguage,
-                        itemHeight: 48,
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        borderRadius: BorderRadius.circular(8),
-                        onChanged: (String? newValue) {
-                          setState(() {
-                            selectedLanguage = newValue!;
-                          });
-                        },
-                        items: languages.map<DropdownMenuItem<String>>((
-                          String value,
-                        ) {
-                          return DropdownMenuItem<String>(
-                            value: value,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
-                              ),
-                              child: Row(children: [Text(value)]),
-                            ),
-                          );
-                        }).toList(),
-                      ),
-                    ],
+                  child: LanguagesMenu(
+                    languages: languages,
+                    selectedLanguage: selectedLanguage,
+                    onChanged: (String? newValue) {
+                      setState(() {
+                        selectedLanguage = newValue!;
+                      });
+                    },
                   ),
                 ),
               ),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    children: [
-                      Text(
-                        'Datenschutz-Einstellungen',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      Divider(thickness: 1),
-                      for (MapEntry<String, bool> entry
-                          in dataProtectionSettings.entries)
-                        CheckboxListTile(
-                          title: Text(entry.key),
-                          value: entry.value,
-                          onChanged: (bool? value) {
-                            setState(() {
-                              dataProtectionSettings[entry.key] =
-                                  value ?? false;
-                            });
-                          },
-                        ),
-                    ],
+                  child: DataProtection(
+                    dataProtectionSettings: dataProtectionSettings,
+                    onChanged: (key, value) {
+                      setState(() {
+                        dataProtectionSettings[key] = value ?? false;
+                      });
+                    },
                   ),
                 ),
               ),
@@ -259,27 +209,35 @@ class _FitTrackerState extends State<FitTracker> {
                       ),
                       Divider(thickness: 1),
                       Text('Einheiten-System'),
-                      UnitsSystem(
-                        units: unitSystem,
+                      TrainingsRadioButton(
+                        buttons: unitSystem,
                         selected: selectedUnit,
+                        direction: Axis.horizontal,
                         onChanged: (value) => setState(() {
                           selectedUnit = value!;
                         }),
                       ),
                       Divider(thickness: 1),
                       Text('Design-Modus'),
-                      DisplaySettings(
-                        designs: designModus,
+                      TrainingsRadioButton(
+                        buttons: designModus,
                         selected: selectedDesign,
+                        direction: Axis.horizontal,
                         onChanged: (value) => setState(() {
                           selectedDesign = value!;
                         }),
                       ),
                       Divider(thickness: 1),
                       Text('Schriftgröße'),
-                      FontSizeSlider(currentFontSize: currentFontSize, divisionsSize: 12, minValue: 12, maxValue: 24, onChanged: (value) => setState(() {
-                        currentFontSize = value;
-                      })),
+                      TrainingsSlider(
+                        currentValue: currentFontSize,
+                        divisionsSize: 12,
+                        minValue: 12,
+                        maxValue: 24,
+                        onChanged: (value) => setState(() {
+                          currentFontSize = value;
+                        }),
+                      ),
                       Text('Schriftgröße: ${currentFontSize.round()} px'),
                     ],
                   ),

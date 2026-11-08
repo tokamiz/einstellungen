@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
-class FontSizeSlider extends StatelessWidget {
-  const FontSizeSlider({
+class TrainingsSlider extends StatelessWidget {
+  const TrainingsSlider({
     super.key,
-    required this.currentFontSize,
+    required this.currentValue,
     required this.divisionsSize,
     required this.minValue,
     required this.maxValue,
     required this.onChanged,
   });
 
-  final double currentFontSize;
+  final double currentValue;
   final int divisionsSize;
   final double minValue;
   final double maxValue;
@@ -19,12 +19,12 @@ class FontSizeSlider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Slider(
-      value: currentFontSize.toDouble(),
+      value: currentValue,
       min: minValue,
       max: maxValue,
       divisions: divisionsSize,
       onChanged: onChanged,
-      label: currentFontSize.round().toString(),
+      label: currentValue.round().toString(),
     );
   }
 }

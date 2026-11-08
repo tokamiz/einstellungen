@@ -27,8 +27,7 @@ class _FitTrackerState extends State<FitTracker> {
   };
   String selectedLevel = 'beginner';
 
-  double traningDailyGoal = 30.0;
-  double maxGoalsPerDay = 1;
+  double trainingDailyGoal = 30.0;
 
   final List<String> languages = ['Deutsch', 'English', 'Español'];
   String selectedLanguage = 'Deutsch';
@@ -52,22 +51,21 @@ class _FitTrackerState extends State<FitTracker> {
   double currentFontSize = 18;
   int maxStep = 1;
 
-  final Map<String, bool> notificationTimes = {
-    '6:00': false,
-    '7:00': false,
-    '8:00': false,
-    '9:00': false,
-    '10:00': false,
+  final Map<String, String> notificationTimes = {
+    '6:00': 'six',
+    '7:00': 'seven',
+    '8:00': 'eight',
+    '9:00': 'nine',
+    '10:00': 'ten',
   };
+  String selectedNotificationsTime = 'seven';
 
-  final Map<String, String> notificationTypes = {
-    'Erinnerungen': 'reminders',
-    'Erfolge': 'achievements',
-    'Wochenziele': 'weeklyTargets',
-    'Updates': 'updates',
+  final Map<String, bool> notificationTypes = {
+    'Erinnerungen': false,
+    'Erfolge': false,
+    'Wochenziele': false,
+    'Updates': false,
   };
-
-  String selectedNotificationsType = 'achievements';
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +85,7 @@ class _FitTrackerState extends State<FitTracker> {
                   padding: const EdgeInsets.all(16.0),
                   child: ListTile(
                     title: Text(
-                      'Push-Benachrichtigung',
+                      'Push-Benachrichtigungen',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
@@ -166,17 +164,19 @@ class _FitTrackerState extends State<FitTracker> {
                       ),
                       Divider(thickness: 1),
                       TrainingsSlider(
-                        currentValue: maxGoalsPerDay,
-                        divisionsSize: 29,
-                        minValue: 1,
-                        maxValue: 30,
+                        currentValue: trainingDailyGoal,
+                        divisionsSize: 30,
+                        minValue: 30,
+                        maxValue: 180,
                         onChanged: (value) {
                           setState(() {
-                            maxGoalsPerDay = value;
+                            trainingDailyGoal = value;
                           });
                         },
                       ),
-                      Text('Trainingsziel: ${maxGoalsPerDay.round()} pro Tag'),
+                      Text(
+                        'Trainingsziel: ${trainingDailyGoal.round()} pro Minuten',
+                      ),
                     ],
                   ),
                 ),
@@ -294,20 +294,20 @@ class _FitTrackerState extends State<FitTracker> {
                       ),
                       Divider(thickness: 1),
                       Text('Benachrichtigungszeit'),
-                      TrainingsCheckbox(
-                        checkboxs: notificationTimes,
-                        onChanged: (key, value) => setState(() {
-                          notificationTimes[key] = value ?? false;
+                      TrainingsRadioButton(
+                        buttons: notificationTimes,
+                        selected: selectedNotificationsTime,
+                        direction: Axis.vertical,
+                        onChanged: (value) => setState(() {
+                          selectedNotificationsTime = value!;
                         }),
                       ),
                       Divider(thickness: 1),
                       Text('Benachrichtigungstypen'),
-                      TrainingsRadioButton(
-                        buttons: notificationTypes,
-                        selected: selectedNotificationsType,
-                        direction: Axis.vertical,
-                        onChanged: (value) => setState(() {
-                          selectedNotificationsType = value!;
+                      TrainingsCheckbox(
+                        checkboxs: notificationTypes,
+                        onChanged: (key, value) => setState(() {
+                          notificationTypes[key] = value ?? false;
                         }),
                       ),
                     ],
